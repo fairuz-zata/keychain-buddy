@@ -1,0 +1,33 @@
+{
+  "src": "docs/src",
+  "out": "docs/assets/md",
+  "docs": {
+    "README.md": "README.md"
+  },
+  "width": 1280,
+  "padding": 56,
+  "radius": 24,
+  "colors": {
+    "ink": "#111418",
+    "paper": "#f7f6f2",
+    "muted": "#585d65",
+    "line": "#e3e1da",
+    "accent": "#14b8a6",
+    "accent_text": "#0f766e",
+    "card": "#ffffff",
+    "row_alt": "#f1f0ea",
+    "code_bg": "#111418",
+    "code_text": "#f7f6f2",
+    "code_comment": "#8f96a0"
+  },
+  "fonts": {
+    "sans": { "family": "Instrument Sans", "file": "brand/fonts/InstrumentSans-Regular.ttf", "weight": "400" },
+    "sans_bold": { "family": "Instrument Sans", "file": "brand/fonts/InstrumentSans-Bold.ttf", "weight": "600 700" },
+    "mono": { "family": "JetBrains Mono", "file": "brand/fonts/JetBrainsMono-Regular.ttf" }
+  },
+  "metrics": { "sans": 0.55, "sans_bold": 0.58, "mono": 0.6 },
+  "logo": {
+    "svg": "<circle cx=\"14\" cy=\"14\" r=\"11.5\" fill=\"none\" stroke=\"{ink}\" stroke-width=\"2.6\"/><rect x=\"7.5\" y=\"9.5\" width=\"4.2\" height=\"8\" rx=\"2.1\" fill=\"{accent}\"/><rect x=\"16.3\" y=\"9.5\" width=\"4.2\" height=\"8\" rx=\"2.1\" fill=\"{accent}\"/>",
+    "wordmark": "Keychain Buddy"
+  }
+}

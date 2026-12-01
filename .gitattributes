@@ -1,0 +1,7 @@
+* text=auto
+*.stl binary
+*.f3d binary
+*.png binary
+*.ttf binary
+docs/assets/md/*.svg linguist-generated=true
+README.md linguist-generated=true
