@@ -96,9 +96,9 @@ pre{margin:0;padding:10px;min-height:9.5em;background:var(--card);border:1px sol
 <div class="btns"><button class="b" id="lift">Kotak diangkat (sensor gerak)</button></div>
 <label>Kecepatan waktu <select id="speed"><option value="1">1× (nyata)</option><option value="10">10×</option><option value="60" selected>60× (1 detik = 1 menit)</option></select></label>
 <label><input type="checkbox" id="real"> Layar skala asli (modul 0,96″)</label>
-<label>Baterai <input type="range" id="batt" min="5" max="100" value="87" style="accent-color:var(--accent)"><output id="battv">87%</output></label></section>
+<label>Tegangan USB <input type="range" id="batt" min="30" max="52" value="50" style="accent-color:var(--accent)"><output id="battv">5.0 V</output></label></section>
 <section><h2>Status sistem</h2>
-<dl><dt>Keadaan</dt><dd id="c-st"></dd><dt>CPU</dt><dd id="c-cpu"></dd><dt>WiFi</dt><dd id="c-wifi"></dd><dt>Baterai</dt><dd id="c-bat"></dd><dt>Statistik</dt><dd id="c-stat"></dd></dl></section>
+<dl><dt>Keadaan</dt><dd id="c-st"></dd><dt>CPU</dt><dd id="c-cpu"></dd><dt>WiFi</dt><dd id="c-wifi"></dd><dt>VBUS</dt><dd id="c-bat"></dd><dt>Statistik</dt><dd id="c-stat"></dd></dl></section>
 <section><h2>Log serial</h2><pre id="log" aria-live="off"></pre></section>
 </aside>
 </div>
@@ -110,7 +110,7 @@ const cv=$("#oled"),g=cv.getContext("2d");cv.width=128;cv.height=64;
 const FG="#d6efff";
 const DUR=[15,25,45,60],MENU=["Digital Clock","Focus Timer","Stopwatch","Weather","Dino Game","WiFi Setup","Statistik"];
 const T0=performance.now();
-let st="EYES",mi=0,di=1,speed=60,sess=null,ov=null,mood="",moodUntil=0,winkUntil=0,infoName="",batt=87,lowUntil=0,lowShown=0;
+let st="EYES",mi=0,di=1,speed=60,sess=null,ov=null,mood="",moodUntil=0,winkUntil=0,infoName="",batt=50,lowUntil=0,lowShown=0;
 const stats={ok:0,fail:0,min:0,dist:0,streak:0,best:0};
 let logs=[];
 function log(m){const s=((performance.now()-T0)/1000)|0;logs.push("["+String((s/60)|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"] "+m);if(logs.length>40)logs.shift();$("#log").textContent=logs.slice(-9).join("\n")}
@@ -129,7 +129,7 @@ function eyes(t){const now=performance.now(),m=moodUntil>now?mood:"",b=(t%4200)<
 [[24,0],[76,1]].forEach(([x,i])=>{let h=34*b;if(winkUntil>now&&i===0)h=4;const y=15+(34-h)/2,xx=x+dx;g.fillStyle=FG;g.beginPath();g.roundRect(xx,y,28,h,9);g.fill();g.fillStyle="#000";
 if(m==="happy"&&h>10){g.beginPath();g.arc(xx+14,y+h+6,20,0,7);g.fill()}
 if(m==="sad"&&h>10){g.beginPath();if(i){g.moveTo(xx+29,y-1);g.lineTo(xx+12,y-1);g.lineTo(xx+29,y+12)}else{g.moveTo(xx-1,y-1);g.lineTo(xx+16,y-1);g.lineTo(xx-1,y+12)}g.closePath();g.fill()}});g.fillStyle=FG}
-function bat(x,y,sp){if(batt<20&&((performance.now()/450)|0)%2)return;g.fillStyle=FG;g.strokeStyle=FG;g.lineWidth=1;g.strokeRect(x+.5,y+.5,14,7);g.fillRect(x+15,y+2,2,4);g.fillRect(x+2,y+2,Math.round(11*batt/100),4);if(sp)txt(batt+"%",x-3,y-2,12,"right")}
+function bat(x,y,sp){if(batt<45&&((performance.now()/450)|0)%2)return;g.fillStyle=FG;txt((batt/10).toFixed(1)+"V",x+16,y-2,12,"right")}
 function menu(){txt("MENU",0,0,13);bat(110,2,true);g.fillRect(0,10,128,1);const top=Math.max(0,Math.min(MENU.length-5,mi-2));for(let i=0;i<5;i++){const k=top+i,y=13+i*10;if(k===mi){g.fillStyle=FG;g.fillRect(0,y-1,128,10);g.fillStyle="#000"}else g.fillStyle=FG;txt(MENU[k],5,y-2,14)}g.fillStyle=FG}
 function draw(t){g.fillStyle="#000";g.fillRect(0,0,128,64);g.fillStyle=FG;g.strokeStyle=FG;g.lineWidth=1;
 if(st==="EYES")eyes(t);
@@ -140,8 +140,8 @@ else if(st==="DONE"){face(64,16,13,"happy");txt("SELESAI!",64,32,22,"center");tx
 else if(st==="CLOCK"){const d=new Date(),p=n=>String(n).padStart(2,"0");txt("WIB",0,0,12);bat(110,2,true);txt(p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds()),64,14,30,"center");txt(d.toLocaleDateString("id-ID",{weekday:"short",day:"2-digit",month:"short",year:"numeric"}),64,48,13,"center")}
 else if(st==="STATS"){txt("STATISTIK SESI",0,0,13);bat(110,2,true);txt("Selesai  : "+stats.ok,0,11,11);txt("Gagal    : "+stats.fail,0,21,11);txt("Total    : "+Math.round(stats.min)+" mnt",0,31,11);txt("Gangguan : "+stats.dist,0,41,11);txt("Streak   : "+stats.streak+" (terbaik "+stats.best+")",0,51,11)}
 else if(st==="INFO"){txt(infoName,64,12,16,"center");txt("ada di firmware",64,30,14,"center");txt("2 tap = kembali",64,48,13,"center")}
-if(lowUntil>performance.now()){g.fillStyle="#000";g.fillRect(10,15,108,33);g.strokeStyle=FG;g.strokeRect(10.5,15.5,107,32);g.fillStyle=FG;txt("Baterai rendah!",64,18,15,"center");txt(batt+"%, segera isi daya",64,33,12,"center")}}
-function ui(){const N={EYES:"IDLE (mode mata)",MENU:"MENU",SEL:"SELECT durasi",FOCUS:"FOCUS",DONE:"COMPLETE",CLOCK:"CLOCK",STATS:"STATISTIK",INFO:"fitur lain"};$("#c-st").textContent=N[st];$("#c-cpu").textContent=st==="FOCUS"?"80 MHz":"160 MHz";$("#c-wifi").textContent=st==="FOCUS"?"off":"on";$("#c-bat").textContent=batt+"% (simulasi)";$("#c-stat").textContent=stats.ok+" selesai, "+stats.fail+" gagal, "+stats.dist+" gangguan"}
+if(lowUntil>performance.now()){g.fillStyle="#000";g.fillRect(10,15,108,33);g.strokeStyle=FG;g.strokeRect(10.5,15.5,107,32);g.fillStyle=FG;txt("Daya USB lemah!",64,18,15,"center");txt((batt/10).toFixed(1)+" V, ganti charger",64,33,12,"center")}}
+function ui(){const N={EYES:"IDLE (mode mata)",MENU:"MENU",SEL:"SELECT durasi",FOCUS:"FOCUS",DONE:"COMPLETE",CLOCK:"CLOCK",STATS:"STATISTIK",INFO:"fitur lain"};$("#c-st").textContent=N[st];$("#c-cpu").textContent=st==="FOCUS"?"80 MHz":"160 MHz";$("#c-wifi").textContent=st==="FOCUS"?"off":"on";$("#c-bat").textContent=(batt/10).toFixed(1)+" V (simulasi)";$("#c-stat").textContent=stats.ok+" selesai, "+stats.fail+" gagal, "+stats.dist+" gangguan"}
 function go(s){st=s;ui()}
 function setMood(m,ms){mood=m;moodUntil=performance.now()+ms}
 function startSession(){sess={total:DUR[di]*60,remain:DUR[di]*60,m15:0,m5:0};ov=null;go("FOCUS");beep(1800,80);beep(2400,120,.1);log("[FSM] FOCUS "+DUR[di]+" mnt, WiFi off, CPU 80 MHz")}
@@ -176,7 +176,7 @@ document.querySelectorAll("[data-t]").forEach(b=>b.addEventListener("click",()=>
 $("#hold").addEventListener("click",onHold);
 $("#speed").addEventListener("change",e=>{speed=+e.target.value});
 $("#real").addEventListener("change",e=>$("#views").classList.toggle("real",e.target.checked));
-$("#batt").addEventListener("input",e=>{batt=+e.target.value;$("#battv").textContent=batt+"%";if(batt<20){if(!lowShown){lowShown=1;lowUntil=performance.now()+3000;beep(700,150);log("[ADC] baterai "+batt+"%, peringatan baterai rendah")}}else lowShown=0;ui()});
+$("#batt").addEventListener("input",e=>{batt=+e.target.value;$("#battv").textContent=(batt/10).toFixed(1)+" V";if(batt<45){if(!lowShown){lowShown=1;lowUntil=performance.now()+3000;beep(700,150);log("[ADC] tegangan USB "+(batt/10).toFixed(2)+" V di bawah 4.50 V")}}else lowShown=0;ui()});
 $("#lift").addEventListener("click",()=>{if(st==="FOCUS"){stats.dist++;ov={text:"Jangan diangkat!",sub:"gangguan tercatat",face:"sad",until:performance.now()+2000};beep(900,200);log("[ISR] MPU INT GPIO3: gangguan "+stats.dist);ui()}else log("[ISR] MPU INT GPIO3: bangun dari idle")});
 log("[BOOT] CeKrIING");ui();requestAnimationFrame(loop);
 </script>

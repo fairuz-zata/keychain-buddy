@@ -4,7 +4,7 @@
 
 Pendamping fokus belajar berbasis ESP32-C3 SuperMini, berbentuk kotak bertelinga kelinci 10 x 8 x 12 cm yang bisa digantung. Satu sensor sentuh menjadi satu-satunya input: dengan ketukan dan tahan, pengguna membuka menu, jam, pengatur waktu fokus, stopwatch, cuaca, permainan, dan statistik. Di layar OLED, sepasang mata animasi bereaksi terhadap sentuhan, goyangan, kemiringan, dan jatuh bebas.
 
-<p align="center"><a href="firmware/SmartFocusCompanion">Firmware</a> · <a href="hardware/casing">Casing</a> · <a href="docs/assets/skematik.svg">Skematik</a> · <a href="LICENSE">Lisensi</a></p>
+<p align="center"><a href="firmware/SmartFocusCompanion">Firmware</a> · <a href="hardware/casing">Casing</a> · <a href="docs/assets/skematik.png">Skematik</a> · <a href="LICENSE">Lisensi</a></p>
 
 ## Ringkasan
 
@@ -42,11 +42,11 @@ Semua modul tersambung ke ESP32-C3 SuperMini. OLED dan MPU6050 berbagi satu bus 
 | Buzzer pasif (+) | GPIO4 |
 | MPU6050 AD0 | GND (alamat 0x68) |
 
-Catu daya berasal dari baterai LiPo 3,7 V 1200 mAh, modul pengisi TP4056 USB-C, dan sakelar geser. Keluaran sakelar masuk ke pin 5V ESP32-C3 dan VCC MPU6050. OLED dan TTP223 memakai 3V3.
+Perangkat tidak memakai baterai. Daya masuk lewat port USB-C ESP32-C3 SuperMini dari adaptor 5 V atau port USB komputer. Pin 5V ESP32-C3 memberi daya ke VCC MPU6050, sedangkan OLED dan TTP223 memakai 3V3. Pemantauan tegangan USB lewat pembagi tegangan di GPIO1 tersedia di firmware tetapi nonaktif secara bawaan (`VBUS_MON_ENABLED = false`).
 
 ESP32-C3 SuperMini ditancapkan ke breadboard mini 300 titik (83 x 37 x 7 mm), jadi rangkaian bisa dirakit tanpa solder. Tumpukan breadboard dan ESP32 setinggi sekitar 15 mm.
 
-<p align="center"><img src="docs/assets/skematik.svg" alt="Skematik pengkabelan Smart Focus Companion: koneksi pin OLED, MPU6050, TTP223, buzzer, dan catu daya ke ESP32-C3 SuperMini" width="100%"></p>
+<p align="center"><img src="docs/assets/skematik.png" alt="Skematik pengkabelan Smart Focus Companion: koneksi pin OLED, MPU6050, TTP223, buzzer, dan catu daya ke ESP32-C3 SuperMini" width="100%"></p>
 
 ## Casing
 
@@ -66,14 +66,14 @@ Kotak terpasang berukuran 100 x 80 x 120 mm (lebar, tebal, tinggi) dengan dindin
 | Lubang pin OLED | 12 x 3,6 mm di tepi atas cekungan |
 | Sensor sentuh | TTP223 duduk di sisi dalam muka depan, dinding depan tersisa 1 mm. Cincin TOUCH timbul Ø16 mm menandai tempat menyentuh |
 | Lubang buzzer | 7 lubang Ø2 mm di kiri bawah muka depan |
-| Lubang USB | 10 x 5 mm, pusat 15 mm dari dasar: dinding kiri untuk USB-C ESP32-C3, dinding kanan untuk USB-C pengisi daya |
-| Lubang saklar | 23 x 17 mm di dinding kanan bagian atas |
+| Lubang USB | 10 x 5 mm, pusat 15 mm dari dasar: dinding kiri untuk USB-C ESP32-C3. Lubang USB di dinding kanan tidak dipakai (sisa rancangan berbaterai) |
+| Lubang saklar | 23 x 17 mm di dinding kanan bagian atas, tidak dipakai (sisa rancangan berbaterai) |
 | Klip snap-fit | 4 buah, dua di tiap sisi. Lepas dengan menekan tonjolan klip lewat jendela di dinding samping |
 | Lug gantungan | cincin Ø9 mm dengan lubang Ø4 mm di sisi kiri |
 
-Tidak ada sekat atau dudukan di dalam. Baterai, TP4056, buzzer, dan breadboard ditempel ke lantai tutup bawah dengan double tape atau lem.
+Tidak ada sekat atau dudukan di dalam. Buzzer dan breadboard ditempel ke lantai tutup bawah dengan double tape atau lem.
 
-<p align="center"><img src="docs/assets/casing/depan-kanan.png" alt="Casing tampak depan dan kanan: telinga, cekungan OLED, cincin TOUCH, lubang buzzer, dan lubang saklar" width="32%"> <img src="docs/assets/casing/belakang-kanan.png" alt="Casing tampak belakang dan kanan: lubang USB pengisi daya, lubang saklar, dan klip snap-fit" width="32%"> <img src="docs/assets/casing/belakang-kiri.png" alt="Casing tampak belakang dan kiri: lubang USB ESP32-C3 dan lug gantungan" width="32%"></p>
+<p align="center"><img src="docs/assets/casing/depan-kanan.png" alt="Casing tampak depan dan kanan: telinga, cekungan OLED, cincin TOUCH, lubang buzzer, dan lubang cadangan" width="32%"> <img src="docs/assets/casing/belakang-kanan.png" alt="Casing tampak belakang dan kanan: lubang USB kanan dan lubang saklar (tidak dipakai), dan klip snap-fit" width="32%"> <img src="docs/assets/casing/belakang-kiri.png" alt="Casing tampak belakang dan kiri: lubang USB ESP32-C3 dan lug gantungan" width="32%"></p>
 
 Saran cetak:
 
@@ -85,8 +85,8 @@ Saran cetak:
 ## Merakit
 
 1. Tancapkan ESP32-C3 SuperMini ke breadboard, lalu sambungkan modul sesuai skematik.
-2. Tempel baterai, TP4056, buzzer, dan breadboard ke lantai tutup bawah. Sejajarkan port USB ESP32-C3 dan TP4056 dengan lubang di dinding kiri dan kanan.
-3. Pasang saklar di belakang lubang saklar, lalu pasang MPU6050 berdiri sejajar muka depan.
+2. Tempel buzzer dan breadboard ke lantai tutup bawah. Sejajarkan port USB ESP32-C3 dengan lubang di dinding kiri.
+3. Pasang MPU6050 berdiri sejajar muka depan.
 4. Masukkan layar OLED dari depan ke cekungannya sampai rata. Sambungkan 4 pinnya lewat lubang pin ke ESP32-C3.
 5. Tempel TTP223 di sisi dalam muka depan, tepat di belakang cincin TOUCH, dan sambungkan ke GPIO10.
 6. Dorong badan ke tutup bawah sampai keempat klip berbunyi klik.
