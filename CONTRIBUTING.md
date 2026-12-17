@@ -2,7 +2,7 @@
 
 ## Firmware
 
-Kode ada di `firmware/KeychainBuddy`. Semua konstanta yang bisa diubah (pin, ambang gestur, koordinat cuaca) ada di `Config.h`. Uji perubahan di perangkat nyata, karena perilaku gestur dan gerak bergantung pada sensor.
+Kode ada di `firmware/SmartFocusCompanion`. Semua konstanta yang bisa diubah (pin, ambang gestur, koordinat cuaca) ada di bagian atas `SmartFocusCompanion.ino`. Uji perubahan di perangkat nyata, karena perilaku gestur dan gerak bergantung pada sensor.
 
 ## Dokumentasi
 

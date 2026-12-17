@@ -93,7 +93,7 @@
 <line x1="155" y1="858" x2="155" y2="888" stroke="#444" stroke-width="1.5"/>
 <text x="34" y="880" font-size="18" fill="#111" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">OUT−</text>
 <text x="168" y="880" font-size="18" fill="#111" text-anchor="start" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">GND</text>
-<text x="380" y="884" font-size="22" fill="#222" text-anchor="start" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Skematik pengkabelan Keychain Buddy (ESP32-C3 SuperMini)</text>
+<text x="380" y="884" font-size="22" fill="#222" text-anchor="start" font-weight="bold" font-family="Segoe UI, Arial, sans-serif">Skematik pengkabelan Smart Focus Companion (ESP32-C3 SuperMini)</text>
 <rect x="440" y="130" width="90" height="80" rx="3" fill="#e53935" stroke="#8e1b18" stroke-width="2"/>
 <circle cx="485" cy="162" r="28" fill="#f4ded8" stroke="#fff" stroke-width="3"/>
 <text x="485" y="166" font-size="12" fill="#b5443b" text-anchor="middle" font-weight="normal" font-family="Segoe UI, Arial, sans-serif">TOUCH</text>
